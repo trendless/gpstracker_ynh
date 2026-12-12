@@ -1,5 +1,5 @@
 [Unit]
-Description=GPSTracker
+Description=gpstracker
 After=network.target
 
 [Service]
