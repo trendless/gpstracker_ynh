@@ -3,7 +3,7 @@
 packaging_format = 2
 
 id = "gpstracker"
-name = "gpstracker"
+name = "GPSTracker"
 description.en = ""
 description.fr = ""
 
