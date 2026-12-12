@@ -2,6 +2,9 @@
 
 source /usr/share/yunohost/helpers
 
+ynh_app_setting_get --app=$app --key=admin_mail
+ynh_app_setting_get --app=$app --key=password
+
 #=================================================
 # STOP SYSTEMD SERVICE
 #=================================================
