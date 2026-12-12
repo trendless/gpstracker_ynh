@@ -1,0 +1,78 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "gpstracker"
+name = "GPSTracker"
+description.en = ""
+description.fr = ""
+
+version = "2026.02.12~ynh1"
+
+maintainers = ["trendless"]
+
+[upstream]
+license = "GPL-3.0-only"
+code = "https://github.com/blacklight/gpstracker"
+
+[integration]
+yunohost = ">= 12.1.40"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+
+ldap = false
+sso = false
+
+disk = "50M"
+ram.build = "50M"
+ram.runtime = "50M"
+
+[install]
+
+    [install.domain]
+    type = "domain"
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.admin]
+    type = "user"
+
+    [install.password]
+    type = "password"
+
+[resources]
+
+    [resources.sources]
+
+        [resources.sources.main]
+        url = "https://github.com/blacklight/gpstracker/archive/58cebeae195607aae634fed8dad23c493a72dc27.tar.gz"
+        sha256 = "4269619fbcc1430b52432496cfc9d122a9e066c0893b30b644bff4c106468c85"
+        autoupdate.strategy = "latest_github_commit"
+    
+    [resources.system_user]
+    allow_email = true
+    
+    [resources.install_dir]
+
+    [resources.permissions]
+    main.url = "/"
+    api.url = "/api"
+    api.allowed = "visitors"
+    api.auth_header = false
+    api.show_tile = false
+    api.protected = true
+
+    [resources.ports]
+    main.default = 3000
+
+    [resources.apt]
+    packages = "make, postgresql"
+
+    [resources.database]
+    type = "postgresql"
+
+    [resources.nodejs]
+    version = "22"
