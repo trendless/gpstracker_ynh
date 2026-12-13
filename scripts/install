@@ -5,6 +5,8 @@ source /usr/share/yunohost/helpers
 server_key=$(openssl rand -base64 32)
 ynh_app_setting_set --key=server_key  --value=$server_key
 admin_mail=$(ynh_user_get_info --username=$admin --key=mail)
+ynh_app_setting_set --key=admin_mail  --value=$admin_mail
+ynh_app_setting_set --key=password  --value=$password
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE

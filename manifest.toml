@@ -4,7 +4,7 @@ packaging_format = 2
 
 id = "gpstracker"
 name = "GPSTracker"
-description.en = ""
+description.en = "mobile-friendly web application to store and visualize your self-hosted location data"
 description.fr = ""
 
 version = "2026.02.12~ynh1"

@@ -1,0 +1,37 @@
+#:schema https://github.com/YunoHost/apps/raw/main/schemas/config_panel.v1.schema.json
+
+version = "1.0"
+
+[main]
+services = ["__APP__"]
+
+    [main.change_admin_email]
+    name = "Admin Email"
+
+        [main.change_admin_email.new_email]
+        ask = "Change address?"
+        help = "Used for logging in"
+        type = "boolean"
+        bind = "null"
+        default = false
+
+        [main.change_admin_email.admin_mail]
+        ask = "New address"        
+        type = "string"
+        visible = "new_email"
+        bind = "ADMIN_EMAIL:/var/www/__APP__/.env"
+        
+    [main.change_password]
+    name = "Admin Password"
+
+        [main.change_password.new_password]
+        ask = "Change password?"
+        type = "boolean"
+        bind = "null"
+        default = false
+
+        [main.change_password.password]
+        ask = "New password"
+        type = "password"
+        visible = "new_password"
+        bind = "ADMIN_PASSWORD:/var/www/__APP__/.env"

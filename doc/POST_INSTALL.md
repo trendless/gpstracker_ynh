@@ -1,0 +1,2 @@
+- The login username is __ADMIN_MAIL__
+- The password you set is stored in plaintext in __INSTALL_DIR__/__APP__/.env; you can change it and the address above from the __APP__ section in `Applications` in the YunoHost webui
